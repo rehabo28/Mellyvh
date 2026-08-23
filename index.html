@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>For You 🤍</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffe4f0, #f5e8ff);
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.92);
+      padding: 35px 25px;
+      border-radius: 28px;
+      width: 82%;
+      max-width: 400px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+
+    h1 {
+      color: #d66a9b;
+      margin-bottom: 25px;
+    }
+
+    button {
+      border: none;
+      padding: 15px 32px;
+      border-radius: 30px;
+      background: #e88bb5;
+      color: white;
+      font-size: 17px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #d96b9d;
+    }
+
+    .step {
+      display: none;
+    }
+
+    #step1 {
+      display: block;
+    }
+
+    .love {
+      display: none;
+      font-size: 32px;
+      color: #d65c91;
+      font-weight: bold;
+      animation: appear 1s ease;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: scale(0.7);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+
+    <div id="step1" class="step">
+      <h1>🎀 اضغطي هنا 🎀</h1>
+      <button onclick="nextStep(1)">اضغطي 🤍</button>
+    </div>
+
+    <div id="step2" class="step">
+      <h1>✨ مرة ثانية ✨</h1>
+      <button onclick="nextStep(2)">اضغطي هنا 🥹</button>
+    </div>
+
+    <div id="step3" class="step">
+      <h1>🌷 بقي شيء واحد...</h1>
+      <button onclick="nextStep(3)">اضغطي 💗</button>
+    </div>
+
+    <div id="step4" class="step">
+      <h1>💌 آخر زر...</h1>
+      <button onclick="showLove()">اضغطي هنا ✨</button>
+    </div>
+
+    <div id="love" class="love">
+      أنا أحبك 🤍🥹
+    </div>
+
+  </div>
+
+  <script>
+    function nextStep(current) {
+      document.getElementById("step" + current).style.display = "none";
+      document.getElementById("step" + (current + 1)).style.display = "block";
+    }
+
+    function showLove() {
+      document.getElementById("step4").style.display = "none";
+      document.getElementById("love").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
